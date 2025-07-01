@@ -9,3 +9,4 @@ git pull
 
 echo "⚙️ Building shadow JAR..."
 ./gradlew shadowJar
+./run.sh
