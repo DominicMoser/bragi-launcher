@@ -4,8 +4,6 @@
 set -e
 
 # Optional: go to project directory (edit as needed)
-cd /path/to/your/project || exit 1
-
 echo "🔄 Pulling latest code..."
 git pull
 
