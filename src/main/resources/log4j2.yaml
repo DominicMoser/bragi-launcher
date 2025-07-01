@@ -1,0 +1,25 @@
+Configuration:
+  status: WARN
+  Appenders:
+    Console:
+      name: Console
+      target: SYSTEM_OUT
+      PatternLayout:
+        pattern: "[%d{HH:mm:ss}] [%-5level] %c{1} - %msg%n"
+    File:
+      name: FileLogger
+      fileName: logs/app.log
+      append: true
+      PatternLayout:
+        pattern: "[%d{yyyy-MM-dd HH:mm:ss}] [%-5level] %c{1} - %msg%n"
+
+  Loggers:
+    Root:
+      level: debug
+      AppenderRef:
+        - ref: FileLogger
+    Logger:
+      name: com.googlecode.jsonrpc4j.JsonRpcHttpAsyncClient
+      level: debug
+      AppenderRef:
+        - ref: FileLogger
