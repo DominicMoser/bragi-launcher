@@ -4,6 +4,8 @@ import com.dmoser.codyssey.bragi.vidar.manager.Plugin;
 import com.dmoser.codyssey.bragi.vidar.manager.PluginManager;
 import picocli.CommandLine;
 
+import java.net.MalformedURLException;
+import java.net.URL;
 import java.util.Arrays;
 import java.util.Comparator;
 
@@ -26,7 +28,8 @@ public class PluginManagerCommands implements Runnable{
                 .forEach(System.out::println);
     }
 
-    @CommandLine.Command(subcommands = {CommandLine.HelpCommand.class}, description = "Lists all plugins and their states")
+    @CommandLine.Command(subcommands = {CommandLine.HelpCommand.class}, description = "Lists all plugins and their " +
+            "states")
     public void state(@CommandLine.Parameters()String name){
         Plugin plugin = plm.getPlugin(name);
         System.out.println("Plugin state is " + plugin.getState());
@@ -88,6 +91,30 @@ public class PluginManagerCommands implements Runnable{
         Arrays.stream(pluginNames).forEach(pluginName-> {
             System.out.println(plm.getPlugin(pluginName).pluginDto);
         });
+    }
+
+    @CommandLine.Command(subcommands = {CommandLine.HelpCommand.class}, description = "Add a new plugin through a git url")
+    public void addPlugin(@CommandLine.Parameters()String gitUrl){
+        if(!isValidURL(gitUrl)) {
+            System.out.println("Url " + gitUrl + " is not valid!");
+            return;
+        }
+        plm.addGitPlugin(gitUrl);
+
+    }
+
+    @CommandLine.Command(subcommands = {CommandLine.HelpCommand.class}, description = "Update all plugins installed")
+    public void updateGit(){
+        plm.updateGitPlugins();
+    }
+
+    public static boolean isValidURL(String urlStr) {
+        try {
+            new URL(urlStr);
+            return true;
+        } catch (MalformedURLException e) {
+            return false;
+        }
     }
 
 }

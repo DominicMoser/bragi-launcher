@@ -23,7 +23,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     implementation("org.jline:jline:3.25.0")
     implementation("org.fusesource.jansi:jansi:2.4.1") // Replace with the latest version if needed
-    implementation("com.dmoser.codyssey.bragi:vidar:1.1.7")
+    implementation("com.dmoser.codyssey.bragi:vidar:2.0.0")
     implementation("com.dmoser.codyssey.bragi.snapcast:api:4.0-alpha-10")
 }
 
