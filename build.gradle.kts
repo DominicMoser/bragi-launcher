@@ -39,9 +39,9 @@ application {
 
 tasks {
     shadowJar {
-        archiveBaseName.set("bragi") // Set to your desired jar name
+        archiveBaseName.set("bragi-launcher") // Set to your desired jar name
         archiveClassifier.set("") // Empty to make it the default artifact
-        archiveVersion.set(version.toString())
+        archiveVersion.set("")
         manifest {
             attributes["Main-Class"] = application.mainClass.get() // <- Replace with your main class
         }
