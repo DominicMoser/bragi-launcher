@@ -8,5 +8,5 @@ echo "🔄 Pulling latest code..."
 git pull
 
 echo "⚙️ Building shadow JAR..."
-./gradlew shadowJar
+./gradlew shadowJar --refresh-dependencies
 ./run.sh
