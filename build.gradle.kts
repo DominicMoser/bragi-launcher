@@ -2,6 +2,7 @@ plugins {
     id("java")
     id("application")
     id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("maven-publish")
 }
 
 group = "com.dmoser.codyssey.bragi"
@@ -9,13 +10,7 @@ version = "2.0"
 
 repositories {
     mavenCentral()
-    maven {
-        isAllowInsecureProtocol = true
-        url = uri(findProperty("repositoryUrl") as String)
-        credentials.username = providers.gradleProperty("repositoryUsername").get()
-        credentials.password = providers.gradleProperty("repositoryPassword").get()
-
-    }
+    maven("https://jitpack.io")
 }
 
 dependencies {
@@ -23,8 +18,12 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     implementation("org.jline:jline:3.25.0")
     implementation("org.fusesource.jansi:jansi:2.4.1") // Replace with the latest version if needed
-    implementation("com.dmoser.codyssey.bragi:vidar:2.0.1")
-    implementation("com.dmoser.codyssey.bragi.snapcast:api:4.0-alpha-13")
+    implementation("com.github.DominicMoser:SnapcastApi:4.0-alpha-14")
+    implementation("org.apache.logging.log4j:log4j-api:2.22.1")
+    runtimeOnly("org.apache.logging.log4j:log4j-core:2.22.1")
+    implementation("org.slf4j:slf4j-log4j12:2.0.17")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.19.0")
+    implementation("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.19.0")
 }
 
 tasks.test {
